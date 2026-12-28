@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca - TAS9</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1d2733; }
+  form { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  input, button { padding: .5rem; font: inherit; }
+  input[name=titulo], input[name=autor] { flex: 1; min-width: 10rem; }
+  input[name=anio] { width: 6rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ccd3da; }
+  #mensaje { color: #a4262c; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<h1>Biblioteca</h1>
+<form id="formulario">
+  <input name="titulo" placeholder="Título" maxlength="150" required>
+  <input name="autor" placeholder="Autor" maxlength="100" required>
+  <input name="anio" type="number" placeholder="Año" min="1" max="2100" required>
+  <button id="guardar">Agregar</button>
+  <button type="button" id="cancelar" hidden>Cancelar</button>
+</form>
+<p id="mensaje" role="status"></p>
+<table>
+  <thead><tr><th>ID</th><th>Título</th><th>Autor</th><th>Año</th><th>Acciones</th></tr></thead>
+  <tbody id="filas"></tbody>
+</table>
+<script>
+const form = document.getElementById('formulario');
+const filas = document.getElementById('filas');
+const mensaje = document.getElementById('mensaje');
+let editando = null;
+
+async function api(ruta, opciones = {}) {
+  const res = await fetch('/api' + ruta, { headers: { 'Content-Type': 'application/json' }, ...opciones });
+  if (!res.ok) throw new Error('No se pudo completar la operación (HTTP ' + res.status + ')');
+  return res.status === 204 ? null : res.json();
+}
+
+function limpiar() {
+  editando = null;
+  form.reset();
+  document.getElementById('guardar').textContent = 'Agregar';
+  document.getElementById('cancelar').hidden = true;
+}
+
+function boton(texto, accion) {
+  const b = document.createElement('button');
+  b.textContent = texto;
+  b.onclick = () => accion().catch(e => mensaje.textContent = e.message);
+  return b;
+}
+
+async function cargar() {
+  const libros = await api('/libros');
+  filas.replaceChildren(...libros.map(libro => {
+    const tr = document.createElement('tr');
+    for (const valor of [libro.id, libro.titulo, libro.autor, libro.anio]) {
+      tr.insertCell().textContent = valor; // textContent evita que se ejecute HTML
+    }
+    tr.insertCell().append(
+      boton('Editar', async () => {
+        editando = libro.id;
+        form.titulo.value = libro.titulo;
+        form.autor.value = libro.autor;
+        form.anio.value = libro.anio;
+        document.getElementById('guardar').textContent = 'Guardar';
+        document.getElementById('cancelar').hidden = false;
+      }),
+      ' ',
+      boton('Borrar', async () => {
+        await api('/libros/' + libro.id, { method: 'DELETE' });
+        if (editando === libro.id) limpiar();
+        await cargar();
+      }),
+    );
+    return tr;
+  }));
+}
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  mensaje.textContent = '';
+  const cuerpo = JSON.stringify({ titulo: form.titulo.value, autor: form.autor.value, anio: Number(form.anio.value) });
+  try {
+    await api(editando ? '/libros/' + editando : '/libros', { method: editando ? 'PUT' : 'POST', body: cuerpo });
+    limpiar();
+    await cargar();
+  } catch (error) {
+    mensaje.textContent = error.message;
+  }
+};
+
+document.getElementById('cancelar').onclick = limpiar;
+cargar().catch(e => mensaje.textContent = e.message);
+</script>
+</body>
+</html>

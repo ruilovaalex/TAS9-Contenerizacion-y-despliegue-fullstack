@@ -1,0 +1,18 @@
+$ GET /health 
+{"estado":"ok","baseDeDatos":"conectada"}  [HTTP 200]
+$ GET /libros 
+[{"id":1,"titulo":"Cien años de soledad","autor":"Gabriel García Márquez","anio":1967,"creado_en":"2026-12-28T18:50:30.652Z"},{"id":2,"titulo":"Don Quijote de la Mancha","autor":"Miguel de Cervantes","anio":1605,"creado_en":"2026-12-28T18:50:30.652Z"}]  [HTTP 200]
+$ POST /libros {"titulo":"La ciudad y los perros","autor":"Mario Vargas Llosa","anio":1962}
+{"id":3,"titulo":"La ciudad y los perros","autor":"Mario Vargas Llosa","anio":1962,"creado_en":"2026-12-28T18:51:40.128Z"}  [HTTP 201]
+$ GET /libros/3 
+{"id":3,"titulo":"La ciudad y los perros","autor":"Mario Vargas Llosa","anio":1962,"creado_en":"2026-12-28T18:51:40.128Z"}  [HTTP 200]
+$ PUT /libros/3 {"titulo":"La ciudad y los perros","autor":"Mario Vargas Llosa","anio":1963}
+{"id":3,"titulo":"La ciudad y los perros","autor":"Mario Vargas Llosa","anio":1963,"creado_en":"2026-12-28T18:51:40.128Z"}  [HTTP 200]
+$ DELETE /libros/2 
+  [HTTP 204]
+$ GET /libros/2 
+{"error":"Libro no encontrado"}  [HTTP 404]
+$ POST /libros {"titulo":"","anio":-1}
+{"error":"Se requiere titulo, autor y anio (entero entre 1 y 2100)"}  [HTTP 400]
+$ GET /libros 
+[{"id":1,"titulo":"Cien años de soledad","autor":"Gabriel García Márquez","anio":1967,"creado_en":"2026-12-28T18:50:30.652Z"},{"id":3,"titulo":"La ciudad y los perros","autor":"Mario Vargas Llosa","anio":1963,"creado_en":"2026-12-28T18:51:40.128Z"}]  [HTTP 200]

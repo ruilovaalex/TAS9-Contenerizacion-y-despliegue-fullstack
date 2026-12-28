@@ -1,0 +1,37 @@
+$ docker compose ps
+SERVICE    IMAGE                     STATUS                    PORTS
+backend    tas9-backend:multistage   Up 17 seconds (healthy)   127.0.0.1:3000->3000/tcp
+frontend   tas9-frontend:1.0         Up 6 seconds              127.0.0.1:8080->80/tcp
+pgadmin    dpage/pgadmin4:latest     Up 16 seconds             127.0.0.1:5050->80/tcp
+postgres   postgres:17-alpine        Up 23 seconds (healthy)   127.0.0.1:5433->5432/tcp
+
+$ docker images tas9-backend
+IMAGE                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+tas9-backend:multistage   65aff5460bc2        245MB         62.2MB   U    
+tas9-backend:simple       3e49f483c383        296MB         73.9MB        
+== simple
+root
+31.2M	/app
+dist
+node_modules
+package-lock.json
+package.json
+src
+tsconfig.json
+typescript:si
+== multistage
+node
+5.2M	/app
+dist
+node_modules
+package.json
+typescript:no
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+node:22-alpine   1314fb30ec37        239MB         61.8MB        
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+postgres:17-alpine   cc4e2396139b        439MB          121MB   U    
+v22.23.5
+postgres (PostgreSQL) 17.12
+NETWORK ID     NAME           DRIVER    SCOPE
+2349b6e282d3   tas9_db-net    bridge    local
+03887686082e   tas9_web-net   bridge    local

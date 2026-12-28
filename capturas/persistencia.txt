@@ -1,0 +1,66 @@
+$ docker compose down
+ Container tas9-pgadmin-1 Stopping 
+ Container tas9-frontend-1 Stopping 
+ Container tas9-frontend-1 Stopped 
+ Container tas9-frontend-1 Removing 
+ Container tas9-frontend-1 Removed 
+ Container tas9-backend-1 Stopping 
+ Container tas9-backend-1 Stopped 
+ Container tas9-backend-1 Removing 
+ Container tas9-backend-1 Removed 
+ Container tas9-pgadmin-1 Stopped 
+ Container tas9-pgadmin-1 Removing 
+ Container tas9-pgadmin-1 Removed 
+ Container tas9-postgres-1 Stopping 
+ Container tas9-postgres-1 Stopped 
+ Container tas9-postgres-1 Removing 
+ Container tas9-postgres-1 Removed 
+ Network tas9_db-net Removing 
+ Network tas9_web-net Removing 
+ Network tas9_web-net Removed 
+ Network tas9_db-net Removed 
+$ docker volume ls --filter name=tas9
+DRIVER    VOLUME NAME
+local     tas9_pgadmin-data
+local     tas9_pgdata
+$ docker compose up -d
+ Network tas9_db-net Creating 
+ Network tas9_web-net Creating 
+ Network tas9_db-net Creating 
+ Network tas9_web-net Creating 
+ Network tas9_db-net Created 
+ Network tas9_db-net Created 
+ Container tas9-postgres-1 Creating 
+ Network tas9_web-net Created 
+ Network tas9_web-net Created 
+ Container tas9-postgres-1 Created 
+ Container tas9-pgadmin-1 Creating 
+ Container tas9-backend-1 Creating 
+ Container tas9-backend-1 Created 
+ Container tas9-frontend-1 Creating 
+ Container tas9-pgadmin-1 Created 
+ Container tas9-frontend-1 Created 
+ Container tas9-postgres-1 Starting 
+ Container tas9-postgres-1 Started 
+ Container tas9-postgres-1 Waiting 
+ Container tas9-postgres-1 Waiting 
+ Container tas9-postgres-1 Healthy 
+ Container tas9-postgres-1 Healthy 
+ Container tas9-backend-1 Starting 
+ Container tas9-pgadmin-1 Starting 
+ Container tas9-backend-1 Started 
+ Container tas9-backend-1 Waiting 
+ Container tas9-pgadmin-1 Started 
+ Container tas9-backend-1 Healthy 
+ Container tas9-frontend-1 Starting 
+ Container tas9-frontend-1 Started 
+ Container tas9-postgres-1 Waiting 
+ Container tas9-pgadmin-1 Waiting 
+ Container tas9-backend-1 Waiting 
+ Container tas9-frontend-1 Waiting 
+ Container tas9-frontend-1 Healthy 
+ Container tas9-backend-1 Healthy 
+ Container tas9-postgres-1 Healthy 
+ Container tas9-pgadmin-1 Healthy 
+$ curl http://localhost:8080/api/libros
+[{"id":1,"titulo":"Cien años de soledad","autor":"Gabriel García Márquez","anio":1967,"creado_en":"2026-12-28T18:50:30.652Z"},{"id":3,"titulo":"La ciudad y los perros","autor":"Mario Vargas Llosa","anio":1963,"creado_en":"2026-12-28T18:51:40.128Z"}]
